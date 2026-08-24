@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Мой Хаб" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0f'/%3E%3Crect x='96' y='96' width='144' height='144' rx='32' fill='none' stroke='%23a78bfa' stroke-width='16'/%3E%3Crect x='272' y='96' width='144' height='144' rx='32' fill='none' stroke='%2360a5fa' stroke-width='16'/%3E%3Crect x='96' y='272' width='144' height='144' rx='32' fill='none' stroke='%2334d399' stroke-width='16'/%3E%3Crect x='272' y='272' width='144' height='144' rx='32' fill='none' stroke='%23f472b6' stroke-width='16'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0f'/%3E%3Crect x='96' y='96' width='144' height='144' rx='32' fill='none' stroke='%23a78bfa' stroke-width='16'/%3E%3Crect x='272' y='96' width='144' height='144' rx='32' fill='none' stroke='%2360a5fa' stroke-width='16'/%3E%3Crect x='96' y='272' width='144' height='144' rx='32' fill='none' stroke='%2334d399' stroke-width='16'/%3E%3Crect x='272' y='272' width='144' height='144' rx='32' fill='none' stroke='%23f472b6' stroke-width='16'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            'hub-bg': '#0a0a0f',
+            'hub-surface': '#13131a',
+            'hub-border': 'rgba(255,255,255,0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <title>Мой Хаб — Личные проекты</title>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(167,139,250,0.12), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 80% 10%, rgba(96,165,250,0.10), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(52,211,153,0.08), transparent 60%),
+        #0a0a0f;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .glass {
+      background: rgba(19,19,26,0.55);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .glass-strong {
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .card-glow {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-glow:active {
+      transform: scale(0.95);
+    }
+
+    .card-glow:hover {
+      border-color: var(--glow-color, rgba(167,139,250,0.4));
+      box-shadow: 0 0 30px var(--glow-shadow, rgba(167,139,250,0.15));
+    }
+
+    .tap-feedback {
+      transition: transform 0.12s ease-out;
+    }
+    .tap-feedback:active {
+      transform: scale(0.90);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-in {
+      animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .overlay-in {
+      animation: overlayIn 0.25s ease both;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .pulse-dot {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .filter-chip {
+      transition: all 0.25s ease;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 20px rgba(167,139,250,0.4);
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+    .card-glow img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-glow:hover img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="font-sans text-white antialiased">
+
+  <!-- Шапка -->
+  <header class="safe-top sticky top-0 z-30 glass-strong">
+    <div class="px-5 pt-3 pb-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight neon-text">Мой Хаб</h1>
+          <p class="text-xs text-white/40 mt-0.5">Личные проекты и сервисы</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="statusBadge" class="flex items-center gap-2 glass rounded-full px-3 py-1.5">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            <span id="statusText" class="text-xs font-medium text-white/70">Онлайн</span>
+          </div>
+          <button id="addBtn" class="tap-feedback glass rounded-full w-10 h-10 flex items-center justify-center text-white/80 hover:text-white" aria-label="Добавить проект">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Фильтры -->
+      <div id="filters" class="flex gap-2 mt-4 overflow-x-auto scrollbar-hide -mx-5 px-5">
+      </div>
+    </div>
+  </header>
+
+  <!-- Сетка проектов -->
+  <main id="grid" class="px-4 pt-5 pb-32 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+  </main>
+
+  <!-- Пустое состояние -->
+  <div id="emptyState" class="hidden px-6 py-20 text-center">
+    <div class="glass rounded-3xl p-8 max-w-sm mx-auto">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl glass flex items-center justify-center">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-white/40"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      </div>
+      <h3 class="text-lg font-semibold text-white/80">Пока нет проектов</h3>
+      <p class="text-sm text-white/40 mt-1.5">Нажмите кнопку «+» вверху, чтобы добавить свой первый сайт или сервис.</p>
+    </div>
+  </div>
+
+  <!-- Модальное окно: форма добавления/редактирования -->
+  <div id="formModal" class="fixed inset-0 z-50 hidden">
+    <div class="overlay-in absolute inset-0 bg-black/60 backdrop-blur-sm" id="formOverlay"></div>
+    <div class="sheet-in absolute bottom-0 left-0 right-0 glass-strong rounded-t-3xl p-6 safe-bottom max-h-[90vh] overflow-y-auto scrollbar-hide">
+      <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5"></div>
+      <h2 id="formTitle" class="text-xl font-bold mb-5">Новый проект</h2>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Название</label>
+          <input id="fldName" type="text" placeholder="Например: Мой блог" class="w-full glass rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-400/50 transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">URL-адрес</label>
+          <input id="fldUrl" type="url" inputmode="url" placeholder="https://мой-сайт.ру" class="w-full glass rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-400/50 transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Описание</label>
+          <textarea id="fldDesc" rows="2" placeholder="Краткое описание проекта" class="w-full glass rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-400/50 transition-colors resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Категория</label>
+          <select id="fldCategory" class="w-full glass rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-400/50 transition-colors">
+            <option value="Обучение">Обучение</option>
+            <option value="Сервисы">Сервисы</option>
+            <option value="Портфолио">Портфолио</option>
+            <option value="AI">AI</option>
+            <option value="Фронтенд">Фронтенд</option>
+            <option value="Боты">Боты</option>
+            <option value="Дизайн">Дизайн</option>
+            <option value="Прочее">Прочее</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Иконка (эмодзи)</label>
+          <div id="iconPicker" class="flex flex-wrap gap-2">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Цвет акцента</label>
+          <div id="colorPicker" class="flex flex-wrap gap-3">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-white/60 mb-1.5">Способ открытия</label>
+          <div class="flex gap-2">
+            <button id="openModeFrame" data-mode="frame" class="mode-btn flex-1 glass rounded-xl py-3 text-sm font-medium transition-all">Во встроенном фрейме</button>
+            <button id="openModeTab" data-mode="tab" class="mode-btn flex-1 glass rounded-xl py-3 text-sm font-medium transition-all">В новой вкладке</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button id="formDelete" class="hidden tap-feedback flex-1 glass rounded-xl py-3.5 text-sm font-semibold text-red-400 hover:text-red-300">Удалить</button>
+        <button id="formCancel" class="tap-feedback flex-1 glass rounded-xl py-3.5 text-sm font-semibold text-white/60">Отмена</button>
+        <button id="formSave" class="tap-feedback flex-[2] rounded-xl py-3.5 text-sm font-bold text-white" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: встроенный фрейм -->
+  <div id="frameModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" id="frameOverlay"></div>
+    <div class="absolute inset-0 flex flex-col">
+      <div class="safe-top glass-strong px-4 py-3 flex items-center gap-3">
+        <button id="frameBack" class="tap-feedback glass rounded-full w-10 h-10 flex items-center justify-center" aria-label="Назад">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="flex-1 min-w-0">
+          <p id="frameTitle" class="text-sm font-semibold truncate">—</p>
+          <p id="frameUrl" class="text-xs text-white/40 truncate">—</p>
+        </div>
+        <button id="frameOpen" class="tap-feedback glass rounded-full w-10 h-10 flex items-center justify-center" aria-label="Открыть в новой вкладке">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+        </button>
+      </div>
+      <iframe id="frameContent" class="flex-1 w-full bg-white" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast уведомления -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden">
+    <div class="glass-strong rounded-full px-5 py-3 text-sm font-medium shadow-2xl"></div>
+  </div>
+
+  <script>
+    // ====== Конфигурация ======
+    const STORAGE_KEY = 'my-hub-projects';
+    const STORAGE_VERSION_KEY = 'my-hub-version';
+    const STORAGE_VERSION = '6';
+    const FILTER_KEY = 'my-hub-filter';
+
+    const ICONS = ['🚀', '🌐', '🎨', '🤖', '📱', '⚡', '🔧', '📊', '🎮', '🛒', '📝', '🎬', '🎵', '📚', '💼', '🔮', '💡', '🦾', '🧩', '⭐'];
+    const COLORS = [
+      { name: 'Фиолетовый', hex: '#a78bfa', rgba: 'rgba(167,139,250,0.18)' },
+      { name: 'Синий',     hex: '#60a5fa', rgba: 'rgba(96,165,250,0.18)' },
+      { name: 'Зелёный',   hex: '#34d399', rgba: 'rgba(52,211,153,0.18)' },
+      { name: 'Розовый',   hex: '#f472b6', rgba: 'rgba(244,114,182,0.18)' },
+      { name: 'Оранжевый', hex: '#fb923c', rgba: 'rgba(251,146,60,0.18)' },
+      { name: 'Голубой',   hex: '#22d3ee', rgba: 'rgba(34,211,238,0.18)' },
+      { name: 'Жёлтый',    hex: '#facc15', rgba: 'rgba(250,204,21,0.18)' },
+      { name: 'Красный',   hex: '#f87171', rgba: 'rgba(248,113,113,0.18)' }
+    ];
+
+    // ====== Состояние ======
+    let projects = [];
+    let activeFilter = 'Все';
+    let editingId = null;
+    let selectedIcon = '🚀';
+    let selectedColor = COLORS[0];
+    let selectedOpenMode = 'frame';
+
+    // ====== Утилиты ======
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function normalizeUrl(url) {
+      if (!url) return '';
+      if (!/^https?:\/\//i.test(url)) {
+        return 'https://' + url;
+      }
+      return url;
+    }
+
+    function getDomain(url) {
+      try {
+        return new URL(normalizeUrl(url)).hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.querySelector('div').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.style.animation = 'fadeInUp 0.3s ease both';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+
+    // ====== Хранилище ======
+    function loadProjects() {
+      const storedVersion = localStorage.getItem(STORAGE_VERSION_KEY);
+      if (storedVersion !== STORAGE_VERSION) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(FILTER_KEY);
+        localStorage.setItem(STORAGE_VERSION_KEY, STORAGE_VERSION);
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        projects = raw ? JSON.parse(raw) : getDefaultProjects();
+      } catch {
+        projects = getDefaultProjects();
+      }
+      if (!Array.isArray(projects) || projects.length === 0) {
+        projects = getDefaultProjects();
+      }
+      saveProjects();
+    }
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function getScreenshotUrl(p) {
+      const screenshots = {
+        'https://portfolio-lemon-one-786trfa0uz.vercel.app/': 'screenshots/portfolio.png',
+        'https://devops-deck.vercel.app/': 'screenshots/devops-deck.png',
+        'https://lexicon-bg.vercel.app/': 'screenshots/lexicon-bg.png',
+        'https://iaza-ispit.vercel.app/': 'screenshots/iaza-ispit.png',
+        'https://bdz-schematics.vercel.app/': 'screenshots/bdz-schematics.png',
+        'https://signal-loop-six.vercel.app/': 'screenshots/signal-loop.png',
+        'https://smartbg-one.vercel.app/': 'screenshots/smartbg.png',
+        'https://vertex-ai-workspace.vercel.app/': 'screenshots/vertex-ai.png'
+      };
+      const normalized = normalizeUrl(p.url);
+      for (const [key, val] of Object.entries(screenshots)) {
+        if (normalized === key || normalized === key.replace(/\/$/, '') || normalized.replace(/\/$/, '') === key.replace(/\/$/, '')) {
+          return val;
+        }
+      }
+      return null;
+    }
+
+    function getDefaultProjects() {
+      return [
+        { id: uid(), name: 'Портфолио', url: 'https://portfolio-lemon-one-786trfa0uz.vercel.app/', desc: 'Личное портфолио веб-разработчика: проекты, опыт, отзывы и контакты', category: 'Портфолио', icon: '🌐', color: COLORS[3], openMode: 'frame' },
+        { id: uid(), name: 'DevOps Deck', url: 'https://devops-deck.vercel.app/', desc: 'Офлайн-first PWA для изучения DevOps с нуля: 17 модулей, 281 карточка, прогресс в IndexedDB, ИИ-наставник', category: 'Обучение', icon: '🚀', color: COLORS[0], openMode: 'frame' },
+        { id: uid(), name: 'Лексикон BG', url: 'https://lexicon-bg.vercel.app/', desc: '1000 карточек болгарской лексики, спряжение глаголов, 9 времён, живые примеры от A2 до C1–C2 PRO', category: 'Обучение', icon: '📚', color: COLORS[2], openMode: 'frame' },
+        { id: uid(), name: 'ИАЖА Тренажор', url: 'https://iaza-ispit.vercel.app/', desc: 'Тренажёр для подготовки к экзамену ИАЖА: 1500+ вопросов, 3 режима тестирования, схемы светофоров', category: 'Обучение', icon: '�', color: COLORS[4], openMode: 'frame' },
+        { id: uid(), name: 'BDZ Schematics', url: 'https://bdz-schematics.vercel.app/', desc: 'Интерактивный тренажёр электрических схем тепловоза 07.00: SVG-граф, мини-карта, фильтрация проводников', category: 'Обучение', icon: '⚡', color: COLORS[4], openMode: 'frame' },
+        { id: uid(), name: 'Signal Loop', url: 'https://signal-loop-six.vercel.app/', desc: 'Офлайн-тренажёр для экзамена радиолюбителя класса 2: 237 вопросов, SRS, Q-коды, симуляция экзамена', category: 'Обучение', icon: '�', color: COLORS[5], openMode: 'frame' },
+        { id: uid(), name: 'SMARTBG', url: 'https://smartbg-one.vercel.app/', desc: 'Крупнейшая платформа калькуляторов и госуслуг Болгарии: налоги, зарплаты, кредиты, AI-помощник', category: 'Сервисы', icon: '📊', color: COLORS[1], openMode: 'tab' },
+        { id: uid(), name: 'Vertex AI Workspace', url: 'https://vertex-ai-workspace.vercel.app/', desc: 'AI рабочее пространство: проекты, агенты, база знаний, задачи, календарь, аналитика на Recharts', category: 'AI', icon: '🤖', color: COLORS[5], openMode: 'frame' }
+      ];
+    }
+
+    // ====== Категории ======
+    function getCategories() {
+      const cats = new Set(projects.map(p => p.category));
+      return ['Все', ...Array.from(cats)];
+    }
+
+    function loadFilter() {
+      activeFilter = localStorage.getItem(FILTER_KEY) || 'Все';
+    }
+
+    function saveFilter() {
+      localStorage.setItem(FILTER_KEY, activeFilter);
+    }
+
+    // ====== Рендер фильтров ======
+    function renderFilters() {
+      const container = document.getElementById('filters');
+      const cats = getCategories();
+      container.innerHTML = cats.map(cat => {
+        const isActive = cat === activeFilter;
+        const style = isActive
+          ? 'background: linear-gradient(135deg, rgba(167,139,250,0.9), rgba(124,58,237,0.9)); border-color: transparent; color: #fff;'
+          : '';
+        return `<button class="filter-chip tap-feedback whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium glass ${isActive ? 'text-white' : 'text-white/50'}" data-cat="${escapeHtml(cat)}" style="${style}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.cat;
+          saveFilter();
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    // ====== Рендер сетки ======
+    function renderGrid() {
+      const grid = document.getElementById('grid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = activeFilter === 'Все'
+        ? projects
+        : projects.filter(p => p.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((p, i) => {
+        const color = p.color || COLORS[0];
+        const screenshotUrl = getScreenshotUrl(p);
+        const openModeIcon = p.openMode === 'tab'
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3H5a2 2 0 00-2 2v3"/><path d="M21 8V5a2 2 0 00-2-2h-3"/><path d="M3 16v3a2 2 0 002 2h3"/><path d="M16 21h3a2 2 0 002-2v-3"/></svg>';
+
+        return `
+          <div class="card-glow glass rounded-2xl overflow-hidden flex flex-col cursor-pointer animate-in"
+               style="--glow-color: ${color.hex}80; --glow-shadow: ${color.rgba}; animation-delay: ${i * 50}ms;"
+               data-id="${p.id}">
+            <div class="relative h-32 overflow-hidden">
+              <img src="${screenshotUrl}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" loading="lazy"
+                   onerror="this.style.display='none'; this.parentElement.querySelector('.screenshot-fallback').style.display='flex';" />
+              <div class="screenshot-fallback absolute inset-0 hidden items-center justify-center text-4xl"
+                   style="background: linear-gradient(135deg, ${color.rgba}, rgba(0,0,0,0.4));">
+                ${escapeHtml(p.icon || '🚀')}
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute top-2 left-2 w-9 h-9 rounded-lg flex items-center justify-center text-lg backdrop-blur-md"
+                   style="background: ${color.rgba}; border: 1px solid ${color.hex}40;">
+                ${escapeHtml(p.icon || '🚀')}
+              </div>
+              <span class="absolute top-2 right-2 text-white/50 backdrop-blur-md rounded-md bg-black/30 px-1.5 py-1">${openModeIcon}</span>
+            </div>
+            <div class="p-3 flex flex-col flex-1">
+              <h3 class="font-semibold text-sm leading-tight mb-1 truncate">${escapeHtml(p.name)}</h3>
+              <p class="text-xs text-white/40 leading-snug line-clamp-2 flex-1">${escapeHtml(p.desc || '')}</p>
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+                <span class="text-[10px] text-white/30 truncate max-w-[65%]">${escapeHtml(getDomain(p.url))}</span>
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                      style="background: ${color.rgba}; color: ${color.hex};">${escapeHtml(p.category)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-id]').forEach(card => {
+        let touchTimer = null;
+        let longPressed = false;
+
+        card.addEventListener('click', (e) => {
+          if (longPressed) { longPressed = false; return; }
+          const p = projects.find(x => x.id === card.dataset.id);
+          if (p) openProject(p);
+        });
+
+        card.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          const p = projects.find(x => x.id === card.dataset.id);
+          if (p) openForm(p);
+        });
+
+        card.addEventListener('touchstart', () => {
+          touchTimer = setTimeout(() => {
+            longPressed = true;
+            const p = projects.find(x => x.id === card.dataset.id);
+            if (p) {
+              if (navigator.vibrate) navigator.vibrate(30);
+              openForm(p);
+            }
+          }, 600);
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+          clearTimeout(touchTimer);
+        });
+
+        card.addEventListener('touchmove', () => {
+          clearTimeout(touchTimer);
+        }, { passive: true });
+      });
+    }
+
+    // ====== Открытие проекта ======
+    function openProject(p) {
+      const url = normalizeUrl(p.url);
+      if (p.openMode === 'tab') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        openFrame(p, url);
+      }
+    }
+
+    function openFrame(p, url) {
+      document.getElementById('frameTitle').textContent = p.name;
+      document.getElementById('frameUrl').textContent = getDomain(p.url);
+      document.getElementById('frameContent').src = url;
+      document.getElementById('frameModal').classList.remove('hidden');
+      document.getElementById('frameOpen').onclick = () => {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    function closeFrame() {
+      document.getElementById('frameModal').classList.add('hidden');
+      document.getElementById('frameContent').src = 'about:blank';
+    }
+
+    // ====== Форма ======
+    function openForm(project) {
+      editingId = project ? project.id : null;
+      document.getElementById('formTitle').textContent = project ? 'Редактировать проект' : 'Новый проект';
+      document.getElementById('fldName').value = project ? project.name : '';
+      document.getElementById('fldUrl').value = project ? project.url : '';
+      document.getElementById('fldDesc').value = project ? project.desc : '';
+      document.getElementById('fldCategory').value = project ? project.category : 'Фронтенд';
+      selectedIcon = project ? (project.icon || '🚀') : '🚀';
+      selectedColor = project ? (project.color || COLORS[0]) : COLORS[0];
+      selectedOpenMode = project ? (project.openMode || 'frame') : 'frame';
+
+      renderIconPicker();
+      renderColorPicker();
+      updateModeButtons();
+
+      document.getElementById('formDelete').classList.toggle('hidden', !project);
+      document.getElementById('formModal').classList.remove('hidden');
+    }
+
+    function closeForm() {
+      document.getElementById('formModal').classList.add('hidden');
+      editingId = null;
+    }
+
+    function renderIconPicker() {
+      const container = document.getElementById('iconPicker');
+      container.innerHTML = ICONS.map(ic => {
+        const isActive = ic === selectedIcon;
+        const style = isActive
+          ? `border-color: ${selectedColor.hex}; background: ${selectedColor.rgba};`
+          : '';
+        return `<button class="tap-feedback w-10 h-10 rounded-xl glass flex items-center justify-center text-xl transition-all ${isActive ? 'ring-2' : ''}" data-icon="${ic}" style="${style}">${ic}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-icon]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedIcon = btn.dataset.icon;
+          renderIconPicker();
+        });
+      });
+    }
+
+    function renderColorPicker() {
+      const container = document.getElementById('colorPicker');
+      container.innerHTML = COLORS.map(c => {
+        const isActive = c.hex === selectedColor.hex;
+        const style = isActive
+          ? `background: ${c.hex}; box-shadow: 0 0 16px ${c.rgba}; transform: scale(1.15);`
+          : `background: ${c.hex}; opacity: 0.5;`;
+        return `<button class="tap-feedback w-8 h-8 rounded-full transition-all" data-color="${c.hex}" style="${style}" aria-label="${c.name}"></button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedColor = COLORS.find(c => c.hex === btn.dataset.color) || COLORS[0];
+          renderColorPicker();
+          renderIconPicker();
+        });
+      });
+    }
+
+    function updateModeButtons() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const isActive = btn.dataset.mode === selectedOpenMode;
+        if (isActive) {
+          btn.style.background = `linear-gradient(135deg, ${selectedColor.hex}, ${selectedColor.hex}cc)`;
+          btn.style.color = '#fff';
+          btn.style.borderColor = 'transparent';
+        } else {
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }
+      });
+    }
+
+    function saveForm() {
+      const name = document.getElementById('fldName').value.trim();
+      const url = document.getElementById('fldUrl').value.trim();
+      const desc = document.getElementById('fldDesc').value.trim();
+      const category = document.getElementById('fldCategory').value;
+
+      if (!name) {
+        showToast('Введите название проекта');
+        document.getElementById('fldName').focus();
+        return;
+      }
+      if (!url) {
+        showToast('Введите URL-адрес');
+        document.getElementById('fldUrl').focus();
+        return;
+      }
+
+      if (editingId) {
+        const idx = projects.findIndex(p => p.id === editingId);
+        if (idx !== -1) {
+          projects[idx] = { ...projects[idx], name, url, desc, category, icon: selectedIcon, color: selectedColor, openMode: selectedOpenMode };
+        }
+        showToast('Проект обновлён');
+      } else {
+        projects.unshift({ id: uid(), name, url, desc, category, icon: selectedIcon, color: selectedColor, openMode: selectedOpenMode });
+        showToast('Проект добавлен');
+      }
+
+      saveProjects();
+      closeForm();
+      renderFilters();
+      renderGrid();
+    }
+
+    function deleteProject() {
+      if (!editingId) return;
+      projects = projects.filter(p => p.id !== editingId);
+      saveProjects();
+      closeForm();
+      renderFilters();
+      renderGrid();
+      showToast('Проект удалён');
+    }
+
+    // ====== Онлайн/Оффлайн статус ======
+    function updateStatus() {
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      if (navigator.onLine) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
+        text.textContent = 'Онлайн';
+        text.className = 'text-xs font-medium text-white/70';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.textContent = 'Оффлайн';
+        text.className = 'text-xs font-medium text-amber-400/80';
+      }
+    }
+
+    // ====== Инициализация ======
+    function init() {
+      loadProjects();
+      loadFilter();
+      renderFilters();
+      renderGrid();
+      updateStatus();
+
+      window.addEventListener('online', updateStatus);
+      window.addEventListener('offline', updateStatus);
+
+      document.getElementById('addBtn').addEventListener('click', () => openForm(null));
+      document.getElementById('formCancel').addEventListener('click', closeForm);
+      document.getElementById('formSave').addEventListener('click', saveForm);
+      document.getElementById('formDelete').addEventListener('click', deleteProject);
+      document.getElementById('formOverlay').addEventListener('click', closeForm);
+
+      document.getElementById('openModeFrame').addEventListener('click', () => {
+        selectedOpenMode = 'frame';
+        updateModeButtons();
+      });
+      document.getElementById('openModeTab').addEventListener('click', () => {
+        selectedOpenMode = 'tab';
+        updateModeButtons();
+      });
+
+      document.getElementById('frameBack').addEventListener('click', closeFrame);
+      document.getElementById('frameOverlay').addEventListener('click', closeFrame);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('frameModal').classList.contains('hidden')) closeFrame();
+          if (!document.getElementById('formModal').classList.contains('hidden')) closeForm();
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          return Promise.all(regs.map((r) => r.unregister()));
+        }).then(() => {
+          if (window.caches) {
+            return caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
+          }
+        }).then(() => {
+          return navigator.serviceWorker.register('./service-worker.js');
+        }).catch(() => {});
+      }
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        showToast('Приложение установлено');
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
