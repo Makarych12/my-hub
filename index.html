@@ -356,7 +356,19 @@
       if (!Array.isArray(projects) || projects.length === 0) {
         projects = getDefaultProjects();
       }
+      mergeNewDefaults();
       saveProjects();
+    }
+
+    function mergeNewDefaults() {
+      const existingUrls = new Set(projects.map(p => normalizeUrl(p.url).replace(/\/$/, '')));
+      for (const def of getDefaultProjects()) {
+        const url = normalizeUrl(def.url).replace(/\/$/, '');
+        if (!existingUrls.has(url)) {
+          projects.push(def);
+          existingUrls.add(url);
+        }
+      }
     }
 
     function saveProjects() {
